@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prompt-guard-gateway"
+version = "0.1.0"
+description = "Low-latency OpenAI-compatible LLM firewall for prompt injection detection, reversible PII tokenization, and output leakage prevention"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "911nxt" }]
+keywords = [
+    "llm-security",
+    "prompt-injection",
+    "pii-redaction",
+    "ai-guardrails",
+    "fastapi",
+    "openai-proxy",
+    "cybersecurity",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "httpx>=0.27.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+prompt-guard-gateway = "prompt_guard_gateway.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/911nxt/prompt-guard-gateway"
+Repository = "https://github.com/911nxt/prompt-guard-gateway"
+Issues = "https://github.com/911nxt/prompt-guard-gateway/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prompt_guard_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = []
